@@ -383,3 +383,37 @@
   .metric-exact { position: static; width: auto; height: auto; clip-path: none; }
   .metric-digits { display: none; }
 }
+.sculpture-control { position:absolute; right:calc(5% + min(20vw,280px)); bottom:8px; transform:translateX(50%); display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid #ffffff42; border-radius:2px; background:#18181be6; color:#f4f4f5; font-size:12px; }
+.sculpture-control:hover { background:#343438; border-color:#a1a1aa; }
+.workspace-backdrop[data-form="1.8"] .sculpture-stage::before { transform:rotate(32deg) skewX(18deg); }
+.workspace-backdrop[data-form="-1.4"] .sculpture-stage::before { transform:rotate(-65deg) skewY(24deg); }
+@media(max-width:740px){ .sculpture-control { right:12px; bottom:8px; transform:none; } .overview-hero {padding-bottom:54px;} }
+
+.sculpture-halo {
+  position: absolute;
+  inset: 14% 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #e4e4e728, #a1a1aa12 48%, transparent 71%);
+}
+.sculpture-ribbons {
+  position: absolute;
+  inset: 33% 0 auto;
+  width: 100%;
+  height: 38%;
+  overflow: hidden;
+  fill: none;
+  stroke: #e4e4e7;
+  stroke-width: .56;
+  opacity: .27;
+  mask-image: linear-gradient(90deg, transparent, black 17% 83%, transparent);
+}
+.sculpture-stage canvas { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture-ribbons g { animation: ribbon-flow 18s linear infinite; }
+  .sculpture-halo { animation: halo-breathe 10.8s ease-in-out infinite; }
+  @keyframes ribbon-flow { to { transform: translateX(-320px); } }
+  @keyframes halo-breathe {
+    0%, 100% { transform: scale(.92); opacity: .64; }
+    50% { transform: scale(1.10); opacity: 1; }
+  }
+}

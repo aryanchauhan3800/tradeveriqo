@@ -19,6 +19,7 @@ export function Overview({trades,exceptions,matched,unmatched,pending,go,setSele
       <p>Monitor matching activity and resolve trade exceptions across your workspace.</p>
       <div className="heading-actions"><button className="btn primary" onClick={()=>go("Documents")}><Plus size={16}/> Upload documents</button><button className="btn secondary" onClick={()=>go("Reports & analytics")}>View report <ArrowUpRight size={15}/></button></div>
     </div>
+    <button className="sculpture-control" onClick={()=>window.dispatchEvent(new Event("sculpture-morph"))}><RefreshCw size={14}/> Morph sculpture</button>
   </section>
   <div className="overview-section-title"><h2>Workspace performance</h2><button className="text-link" onClick={()=>go("Exceptions")}>Review exceptions <ArrowRight size={14}/></button></div>
     <div className="metrics-grid">

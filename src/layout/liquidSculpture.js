@@ -1,9 +1,9 @@
 // A closed tube around a trefoil curve, lit by three virtual studio softboxes.
 const vertexSource = `
-  attribute vec3 position;
-  attribute vec3 normal;
+  attribute vec2 angles;
   uniform vec2 rotation;
-  uniform float phase;
+  uniform mediump float phase;
+  uniform float twist;
   uniform float pulse;
   uniform float aspect;
   varying vec3 surface;
@@ -15,57 +15,56 @@ const vertexSource = `
     return mat3(cos(a),0.,-sin(a), 0.,1.,0., sin(a),0.,cos(a));
   }
   void main() {
+    // Let lobes travel around the closed curve while the tube gently expands.
+    float t = angles.x;
+    float breath = sin(phase * .58);
+    float lobe = 3. * t - phase * .27;
+    float amplitude = .26 + .045 * breath;
+    float radius = .66 + amplitude * cos(lobe);
+    vec3 radial = vec3(cos(2. * t), sin(2. * t), 0.);
+    vec3 around = vec3(-radial.y, radial.x, 0.);
+    vec3 up = vec3(0., 0., 1.);
+    vec3 center = radius * radial + .41 * sin(lobe) * up;
+    vec3 tangent = normalize(-3. * amplitude * sin(lobe) * radial
+                           + 2. * radius * around + 1.23 * cos(lobe) * up);
+    vec3 sideways = normalize(cross(tangent, up));
+    vec3 normal = sideways * cos(angles.y) + cross(tangent, sideways) * sin(angles.y);
+    float thickness = .21 + .02 * breath + (.037 + pulse * .045) * sin(2. * t - phase * .75);
+    vec3 position = center + normal * thickness;
+    float torsion = twist + .38 * sin(phase * .23);
+    mat3 roll = turnY(torsion * position.y);
     mat3 model = turnX(rotation.y) * turnY(rotation.x);
-    float wave = sin(phase + position.x * 2.5 + position.z);
-    surface = model * (position + normal * (.026 + pulse * .07) * wave);
-    direction = model * normal;
+    surface = model * roll * position;
+    normal.y -= torsion * (position.z * normal.x - position.x * normal.z);
+    direction = model * roll * normal;
     float depth = 3.8 - surface.z;
     gl_Position = vec4(surface.x * 2.95 / aspect, surface.y * 2.95, -surface.z, depth);
   }`;
 
 const fragmentSource = `
   precision mediump float;
+  uniform mediump float phase;
   varying vec3 surface;
   varying vec3 direction;
   void main() {
     vec3 n = normalize(direction);
     vec3 eye = normalize(vec3(0., 0., 3.8) - surface);
     vec3 r = reflect(-eye, n);
-    float strip = smoothstep(.12, .56, r.y) * (1. - smoothstep(.65, .84, r.y));
+    float sweep = r.y + .15 * sin(2.3 * r.x + .34 * phase);
+    float strip = smoothstep(.05, .52, sweep) * (1. - smoothstep(.59, .89, sweep));
     float ceiling = smoothstep(.76, .98, r.y);
     float side = smoothstep(.72, .94, dot(r, normalize(vec3(-.85, -.32, .42))));
     float rim = pow(1. - max(dot(n, eye), 0.), 3.);
-    float silver = .10 + .19 * (r.y * .5 + .5) + .62 * strip + .67 * ceiling + .72 * side + .37 * rim;
+    float silver = .13 + .17 * (r.y * .5 + .5) + .62 * strip + .67 * ceiling + .62 * side + .34 * rim;
     gl_FragColor = vec4(vec3(silver * .99, silver * .99, silver + .009), 1.);
   }`;
-
-function center(t) {
-  const radius = .67 + .28 * Math.cos(3 * t);
-  return [radius * Math.cos(2 * t), radius * Math.sin(2 * t), .41 * Math.sin(3 * t)];
-}
-
-function cross([a,b,c], [x,y,z]) {
-  return [b*z-c*y, c*x-a*z, a*y-b*x];
-}
-
-function unit(v) {
-  const length = Math.hypot(...v);
-  return v.map(x => x / length);
-}
 
 function makeMesh() {
   const rings = 192, sides = 32;
   const vertices = [], indices = [];
   for (let i = 0; i < rings; i++) {
-    const t = i * 2 * Math.PI / rings;
-    const origin = center(t), ahead = center(t + .001), behind = center(t - .001);
-    const tangent = unit(ahead.map((x, j) => x - behind[j]));
-    const axis = unit(cross(tangent, [0,0,1]));
-    const other = cross(tangent, axis);
     for (let j = 0; j < sides; j++) {
-      const angle = j * 2 * Math.PI / sides;
-      const n = axis.map((x,k) => x * Math.cos(angle) + other[k] * Math.sin(angle));
-      vertices.push(...origin.map((x,k) => x + .20 * n[k]), ...n);
+      vertices.push(i * 2 * Math.PI / rings, j * 2 * Math.PI / sides);
       const a = i*sides+j, b = ((i+1)%rings)*sides+j;
       const c = i*sides+(j+1)%sides, d = ((i+1)%rings)*sides+(j+1)%sides;
       indices.push(a,b,c,c,b,d);
@@ -97,20 +96,19 @@ export function createSculpture(canvas) {
   gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
-  for (const [name, offset] of [["position",0],["normal",12]]) {
-    const location = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(location);
-    gl.vertexAttribPointer(location, 3, gl.FLOAT, false, 24, offset);
-  }
-  const uniform = Object.fromEntries(["rotation","phase","pulse","aspect"].map(name => [name,gl.getUniformLocation(program,name)]));
+  const angles = gl.getAttribLocation(program, "angles");
+  gl.enableVertexAttribArray(angles);
+  gl.vertexAttribPointer(angles, 2, gl.FLOAT, false, 0, 0);
+  const uniform = Object.fromEntries(["rotation","phase","pulse","aspect","twist"].map(name => [name,gl.getUniformLocation(program,name)]));
   gl.enable(gl.DEPTH_TEST);
   return {
-    draw(yaw, pitch, phase, pulse) {
+    draw(yaw, pitch, phase, pulse, twist) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(uniform.aspect, canvas.width / canvas.height);
       gl.uniform2f(uniform.rotation, yaw, pitch);
       gl.uniform1f(uniform.phase, phase);
+      gl.uniform1f(uniform.twist, twist);
       gl.uniform1f(uniform.pulse, pulse);
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
     },

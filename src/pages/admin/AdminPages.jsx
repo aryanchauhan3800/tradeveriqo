@@ -1,14 +1,95 @@
 import React from "react";
-import { Activity, AlertCircle, ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight,
-  Bell, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, ChevronLeft,
-  ChevronRight, CircleHelp, Clock3, Download, FileCheck2, FileText, Filter,
-  LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, UploadCloud, Users, Wallet,
-  X, Zap, ChartNoAxesCombined, RefreshCw, Eye, FileSearch, CircleUserRound,
-  CalendarDays, CircleAlert, CheckCheck, Database, ScanText, Bot, Send,
-  ClipboardList, Building2, Mail, PanelLeftClose, ArrowUpDown } from "lucide-react";
-import { Status, Priority, SectionHeading, MetricCard, EmptyState, Field, Toggle } from "../../components/common.jsx";
-
-export function AuditPage(){const rows=[["10:42:18","Abhishek Chaturvedi","Document uploaded","Apex_Confirmation_TRD1024.pdf","Success"],["10:42:20","TradeVeriqo AI","Data extracted","Trade ID TRD-1024 · 5 fields","Success"],["10:42:21","TradeVeriqo Engine","Mismatch detected","Price: ₹250.00 vs ₹251.00","Warning"],["10:42:22","TradeVeriqo AI","Exception created","EXC-2081 · High priority","Success"],["09:58:04","Taniya Sharma","Exception reviewed","EXC-2079 · Investigation started","Success"]];return <><SectionHeading eyebrow="GOVERNANCE & COMPLIANCE" title="Audit trail" description="A chronological record of key user and system actions across your workspace." action={<button className="btn secondary" onClick={()=>window.print()}><Download size={15}/> Export log</button>}/><div className="audit-banner"><ShieldCheck size={20}/><div><b>Audit logging is enabled</b><span>Actions are recorded to support traceability and operational oversight.</span></div></div><div className="panel table-panel"><div className="table-toolbar"><div className="search-box"><Search size={16}/><input placeholder="Search actor, action or reference..." onChange={e=>{}}/></div><button className="btn secondary small"><Filter size={14}/> Filters</button></div><div className="table-scroll"><table className="data-table"><thead><tr><th>TIME</th><th>ACTOR</th><th>ACTION</th><th>DETAILS</th><th>RESULT</th></tr></thead><tbody>{rows.map((r,i)=><tr key={i}><td className="mono">{r[0]}</td><td>{r[1]}</td><td><b>{r[2]}</b></td><td>{r[3]}</td><td><Status value={r[4]}/></td></tr>)}</tbody></table></div></div></>}
-
-export function SettingsPage({notify}){return <><SectionHeading eyebrow="PREFERENCES" title="Settings" description="Configure workspace preferences and platform behaviour."/><div className="settings-layout"><div className="settings-nav"><button className="selected"><Building2 size={16}/> Workspace</button><button onClick={()=>notify("Profile settings selected.")}><CircleUserRound size={16}/> My profile</button><button onClick={()=>notify("Notification settings selected.")}><Bell size={16}/> Notifications</button><button onClick={()=>notify("Security settings selected.")}><ShieldCheck size={16}/> Security</button></div><div className="panel settings-panel"><h3>Workspace details</h3><p>Basic information about your TradeVeriqo workspace.</p><Field label="Workspace name" value="Northstar Ventures"/><Field label="Workspace ID" value="WS-NV-2026-001" disabled/><Field label="Default currency" value="INR — Indian Rupee"/><div className="settings-divider"/><h3>Matching preferences</h3><p>Configure how the platform evaluates trade records.</p><div className="setting-row"><div><b>Strict price matching</b><span>Flag any difference in trade price.</span></div><Toggle defaultOn/></div><div className="setting-row"><div><b>Human approval for exceptions</b><span>Require an authorized user before resolving an exception.</span></div><Toggle defaultOn/></div><div className="setting-row"><div><b>High-risk notifications</b><span>Show alerts for high-priority unmatched trades.</span></div><Toggle defaultOn/></div><div className="modal-actions"><button className="btn primary" onClick={()=>notify("Workspace settings saved (demo).")}>Save changes</button></div></div></div></>}
+import { SectionHeading, EmptyState } from "../../components/common.jsx";
+import { Paged } from "../../components/Records.jsx";
+import { exportRows } from "../../api.js";
+export function AuditPage({ rows, user }) {
+  return (
+    <>
+      <SectionHeading
+        eyebrow="WORKSPACE HISTORY"
+        title="Audit trail"
+        description={"Matching runs, imports and review decisions by " + user.email + " in local time."}
+        action={
+          <button
+            className="btn secondary"
+            disabled={!rows.length}
+            onClick={() =>
+              exportRows(
+                "audit",
+                rows.map((r) => ({ ...r, reviewer: user.email })),
+              )
+            }
+          >
+            Export CSV
+          </button>
+        }
+      />
+      <div className="panel">
+        {rows.length ? (
+          <Paged rows={rows}>
+            {(slice) =>
+              slice.map((row) => (
+                <article className="event-row" key={row.id}>
+                  <div>
+                    <b>{row.action}</b>
+                    <p>{row.details}</p>
+                  </div>
+                  <small>{new Date(row.at).toLocaleString()}</small>
+                </article>
+              ))
+            }
+          </Paged>
+        ) : (
+          <EmptyState
+            title="No activity yet"
+            description="Run matching, import a document or review a case to create your first entry."
+          />
+        )}
+      </div>
+    </>
+  );
+}
+export function SettingsPage({ user, signOut }) {
+  return (
+    <>
+      <SectionHeading
+        eyebrow="ADMINISTRATION"
+        title="Settings"
+        description="Your account and current reconciliation rules."
+        action={
+          <button className="btn secondary" onClick={signOut}>
+            Sign out
+          </button>
+        }
+      />
+      <div className="panel">
+        {[
+          ["Account", user.name + " · " + user.email],
+          [
+            "Workspace",
+            "Your uploads and reviews are private to your account. Each workspace starts with 1,000 synthetic INR cases.",
+          ],
+          [
+            "Record pairing",
+            "Pair by unique execution reference first. If the broker reference is blank, require a unique match in both directions for the same broker, symbol and date, within 10 seconds in IST.",
+          ],
+          [
+            "Field checks",
+            "Compare broker, symbol, side, quantity, INR price and settlement date exactly. The instrument name is displayed as a description.",
+          ],
+          [
+            "Review policy",
+            "Missing records, broker, side and symbol discrepancies receive high priority. Resolving an exception preserves the original matching result.",
+          ],
+        ].map(([title, body]) => (
+          <article className="event-row" key={title}>
+            <div>
+              <b>{title}</b>
+              <p>{body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}

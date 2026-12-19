@@ -1,0 +1,41 @@
+services:
+  ollama:
+    image: ollama/ollama:0.32.9
+    restart: unless-stopped
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  model:
+    image: ollama/ollama:0.32.9
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${TRADEVERIQO_MODEL:-qwen2.5:3b}"]
+    restart: on-failure:3
+
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    depends_on:
+      model:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      TRADEVERIQO_OLLAMA: http://ollama:11434
+      TRADEVERIQO_MODEL: "${TRADEVERIQO_MODEL:-qwen2.5:3b}"
+      SECURE_COOKIES: "${SECURE_COOKIES:-false}"
+    volumes:
+      - workspace:/data
+
+volumes:
+  workspace:
+  models:

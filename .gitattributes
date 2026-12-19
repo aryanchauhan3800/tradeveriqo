@@ -1,0 +1,2 @@
+server/starter/documents/*.eml -text whitespace=cr-at-eol
+server/starter/documents/*.pdf binary

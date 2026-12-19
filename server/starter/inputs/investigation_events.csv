@@ -1,0 +1,281 @@
+event_id,internal_id,confirmation_id,event_time,source,text
+EV-616413,TRD-1024,CN-229086,2026-11-04T09:47:09+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-874293,TRD-29776,CN-512051,2026-11-04T09:59:27+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-05 to 2026-11-06. The internal update is still queued.
+EV-877090,TRD-48184,CN-752139,2026-11-04T10:05:17+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-06 from the earlier version. The revised execution shows 2026-11-05.
+EV-913878,TRD-66603,CN-298137,2026-11-04T10:17:43+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 68.40 from the earlier version. The revised execution shows 68.35.
+EV-418304,TRD-75675,CN-631363,2026-11-04T10:33:22+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-06 from the earlier version. The revised execution shows 2026-11-05.
+EV-432428,,CN-810974,2026-11-04T10:39:45+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-859398,,CN-917223,2026-11-04T10:59:03+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-795880,TRD-24310,CN-471708,2026-11-04T11:17:59+05:30,amendment_log,The broker sent an amendment changing quantity from 750 to 775. The internal update is still queued.
+EV-821621,TRD-53157,CN-929790,2026-11-04T12:21:23+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-377447,TRD-34325,CN-552055,2026-11-04T12:35:31+05:30,amendment_log,The broker sent an amendment changing price_inr from 2953.95 to 2954.00. The internal update is still queued.
+EV-428472,TRD-91385,,2026-11-04T13:01:44+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-840595,TRD-52945,CN-930200,2026-11-04T13:39:12+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-890004,TRD-73933,CN-417830,2026-11-04T13:52:43+05:30,amendment_log,The broker sent an amendment changing quantity from 50 to 40. The internal update is still queued.
+EV-863941,TRD-30101,CN-220696,2026-11-04T14:57:09+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-997210,TRD-65191,CN-313869,2026-11-05T09:58:24+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-506591,TRD-42114,,2026-11-05T10:57:24+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-943365,TRD-56436,CN-919814,2026-11-05T11:18:29+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-193965,TRD-22097,CN-742453,2026-11-05T12:15:54+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-09 from the earlier version. The revised execution shows 2026-11-06.
+EV-574418,TRD-99863,CN-155278,2026-11-05T12:47:09+05:30,amendment_log,The broker sent an amendment changing side from SELL to BUY. The internal update is still queued.
+EV-327753,TRD-26814,CN-835677,2026-11-05T13:28:08+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-641851,TRD-46268,,2026-11-05T13:33:06+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-661821,TRD-36507,CN-375163,2026-11-05T13:54:17+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-477373,,CN-961059,2026-11-05T13:58:41+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-499941,TRD-48660,,2026-11-05T14:13:01+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-914690,,CN-749495,2026-11-05T14:18:13+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-669855,TRD-84034,CN-233208,2026-11-06T10:06:48+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-138795,TRD-88028,,2026-11-06T10:20:21+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-922159,TRD-29274,CN-922893,2026-11-06T10:25:28+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-09 to 2026-11-10. The internal update is still queued.
+EV-714834,,CN-737065,2026-11-06T10:58:36+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-192927,,CN-205355,2026-11-06T11:18:39+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-203469,TRD-48890,CN-336389,2026-11-06T11:30:30+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-441830,,CN-751731,2026-11-06T11:35:52+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-178342,TRD-95822,CN-805742,2026-11-06T11:51:23+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 2951.85 from the earlier version. The revised execution shows 2953.10.
+EV-911130,TRD-42628,CN-658677,2026-11-06T12:16:48+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-10 from the earlier version. The revised execution shows 2026-11-09.
+EV-934652,TRD-40720,CN-797325,2026-11-06T12:40:34+05:30,broker_email,The broker acknowledged that the confirmation used quantity 490 from the earlier version. The revised execution shows 500.
+EV-756067,TRD-68227,CN-369723,2026-11-06T13:08:13+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 359.00 from the earlier version. The revised execution shows 359.50.
+EV-577447,TRD-64359,CN-973302,2026-11-06T13:34:17+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 247.00 from the earlier version. The revised execution shows 248.25.
+EV-206993,TRD-41611,,2026-11-06T13:41:30+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-569599,TRD-21536,CN-230363,2026-11-06T14:07:39+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-287076,TRD-30984,CN-363518,2026-11-06T14:58:45+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-562946,TRD-60779,CN-758403,2026-11-09T10:05:08+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-11 from the earlier version. The revised execution shows 2026-11-10.
+EV-957251,TRD-62637,CN-112809,2026-11-09T10:31:07+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-243709,,CN-519663,2026-11-09T11:49:12+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-509775,TRD-93461,,2026-11-09T11:55:42+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-579597,TRD-80264,,2026-11-09T13:15:04+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-388654,TRD-50127,CN-397322,2026-11-09T13:20:53+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-606400,TRD-82233,CN-218981,2026-11-09T13:47:42+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-11 from the earlier version. The revised execution shows 2026-11-10.
+EV-596844,TRD-89074,,2026-11-09T13:59:03+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-828954,TRD-53967,,2026-11-09T14:25:35+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-412208,TRD-39414,CN-748259,2026-11-10T09:46:41+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-349676,,CN-909534,2026-11-10T10:05:56+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-191244,TRD-47187,CN-955678,2026-11-10T10:37:59+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-408028,TRD-58005,CN-928966,2026-11-10T10:46:21+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-12 from the earlier version. The revised execution shows 2026-11-11.
+EV-384334,TRD-28781,CN-177618,2026-11-10T10:52:57+05:30,amendment_log,The broker sent an amendment changing quantity from 250 to 275. The internal update is still queued.
+EV-930431,,CN-153034,2026-11-10T10:58:02+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-689684,TRD-52822,CN-580963,2026-11-10T11:16:31+05:30,amendment_log,The broker sent an amendment changing quantity from 250 to 275. The internal update is still queued.
+EV-535377,TRD-93735,CN-571745,2026-11-10T11:23:38+05:30,broker_email,The broker acknowledged that the confirmation used quantity 90 from the earlier version. The revised execution shows 100.
+EV-406013,TRD-79160,CN-636255,2026-11-10T12:10:08+05:30,amendment_log,The broker sent an amendment changing quantity from 50 to 75. The internal update is still queued.
+EV-241389,TRD-65447,CN-203561,2026-11-10T12:34:12+05:30,amendment_log,The broker sent an amendment changing quantity from 120 to 110. The internal update is still queued.
+EV-241617,,CN-676095,2026-11-10T12:42:20+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-155988,TRD-61559,CN-458894,2026-11-10T13:13:20+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-579320,TRD-67095,CN-573174,2026-11-10T13:27:31+05:30,amendment_log,The broker sent an amendment changing price_inr from 829.00 to 828.50. The internal update is still queued.
+EV-764493,TRD-73213,CN-663827,2026-11-10T13:41:00+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-507784,TRD-85298,CN-829493,2026-11-10T13:47:55+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-606130,TRD-44990,CN-853221,2026-11-10T13:59:09+05:30,broker_email,The broker acknowledged that the confirmation used quantity 170 from the earlier version. The revised execution shows 120.
+EV-433783,TRD-67573,CN-458115,2026-11-10T14:12:25+05:30,broker_email,The broker acknowledged that the confirmation used quantity 150 from the earlier version. The revised execution shows 100.
+EV-974348,TRD-53811,CN-750876,2026-11-10T14:33:06+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-664047,TRD-34793,,2026-11-10T14:52:39+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-733551,TRD-99399,CN-233966,2026-11-11T11:11:49+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 2952.90 from the earlier version. The revised execution shows 2953.40.
+EV-802371,TRD-30156,CN-453372,2026-11-11T11:17:18+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-240811,TRD-85347,,2026-11-11T12:10:55+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-717040,TRD-84217,CN-887590,2026-11-11T12:22:34+05:30,amendment_log,The broker sent an amendment changing price_inr from 187.15 to 188.15. The internal update is still queued.
+EV-400412,,CN-423703,2026-11-11T12:40:56+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-391816,TRD-57600,CN-376865,2026-11-11T13:02:25+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-967834,TRD-64757,CN-706194,2026-11-11T13:14:20+05:30,amendment_log,The broker sent an amendment changing price_inr from 823.35 to 823.40. The internal update is still queued.
+EV-215563,TRD-76079,CN-151661,2026-11-11T13:28:27+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-289729,TRD-51689,CN-947517,2026-11-11T13:32:56+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-13 from the earlier version. The revised execution shows 2026-11-12.
+EV-802865,TRD-76071,CN-658855,2026-11-11T13:58:32+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 246.45 from the earlier version. The revised execution shows 246.40.
+EV-946442,TRD-41133,CN-960360,2026-11-11T14:31:38+05:30,amendment_log,The broker sent an amendment changing price_inr from 440.85 to 439.60. The internal update is still queued.
+EV-623463,TRD-25005,,2026-11-11T14:51:24+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-890070,TRD-69878,CN-470688,2026-11-11T14:58:27+05:30,amendment_log,The broker sent an amendment changing price_inr from 439.40 to 440.15. The internal update is still queued.
+EV-715689,TRD-69089,CN-893143,2026-11-12T09:54:06+05:30,broker_email,The broker acknowledged that the confirmation used quantity 300 from the earlier version. The revised execution shows 250.
+EV-427135,,CN-715651,2026-11-12T11:12:15+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-926370,TRD-37844,CN-407180,2026-11-12T11:23:20+05:30,broker_email,The broker acknowledged that the confirmation used quantity 125 from the earlier version. The revised execution shows 100.
+EV-159987,TRD-72240,CN-944490,2026-11-12T11:31:27+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-882422,TRD-92793,CN-892822,2026-11-12T11:37:49+05:30,broker_email,The broker acknowledged that the confirmation used quantity 110 from the earlier version. The revised execution shows 120.
+EV-883710,,CN-143619,2026-11-12T11:50:53+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-252210,,CN-328169,2026-11-12T11:55:04+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-184366,TRD-47547,CN-619902,2026-11-12T12:16:33+05:30,broker_email,The broker acknowledged that the confirmation used quantity 990 from the earlier version. The revised execution shows 1000.
+EV-210494,TRD-61740,CN-222908,2026-11-12T12:28:03+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-159375,TRD-47868,,2026-11-12T12:36:22+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-707970,TRD-63903,,2026-11-12T14:12:42+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-793498,TRD-54712,CN-792442,2026-11-12T14:27:28+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-16 from the earlier version. The revised execution shows 2026-11-13.
+EV-752673,TRD-85743,CN-866287,2026-11-12T14:39:23+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-366366,,CN-268233,2026-11-13T10:00:32+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-723817,TRD-44226,CN-712342,2026-11-13T10:19:47+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-17 from the earlier version. The revised execution shows 2026-11-16.
+EV-903117,TRD-31266,CN-741908,2026-11-13T10:46:20+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-17 from the earlier version. The revised execution shows 2026-11-16.
+EV-303684,TRD-90282,CN-277390,2026-11-13T10:52:28+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-488514,TRD-65181,CN-993693,2026-11-13T10:58:12+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 357.65 from the earlier version. The revised execution shows 358.90.
+EV-275518,TRD-37124,CN-861854,2026-11-13T11:31:00+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-16 to 2026-11-17. The internal update is still queued.
+EV-398818,TRD-22067,,2026-11-13T11:44:18+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-279756,TRD-29793,CN-231876,2026-11-13T11:51:15+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-17 from the earlier version. The revised execution shows 2026-11-16.
+EV-750492,,CN-722817,2026-11-13T12:03:03+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-503913,TRD-88750,CN-213013,2026-11-13T12:42:00+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-893348,TRD-20435,CN-996885,2026-11-13T12:49:23+05:30,amendment_log,The broker sent an amendment changing price_inr from 438.95 to 439.70. The internal update is still queued.
+EV-807937,TRD-33669,CN-533782,2026-11-13T13:08:39+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-17 from the earlier version. The revised execution shows 2026-11-16.
+EV-839946,,CN-722965,2026-11-13T13:41:03+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-584178,TRD-37601,CN-153166,2026-11-13T14:05:22+05:30,amendment_log,The broker sent an amendment changing side from SELL to BUY. The internal update is still queued.
+EV-557410,,CN-361495,2026-11-13T14:13:51+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-811462,TRD-86823,CN-903206,2026-11-13T14:20:10+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-796643,TRD-38547,CN-177684,2026-11-13T14:46:42+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-259780,,CN-932777,2026-11-13T14:57:04+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-514442,TRD-25979,CN-961100,2026-11-16T09:45:50+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-478816,TRD-92897,,2026-11-16T10:26:16+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-551988,TRD-56466,CN-684117,2026-11-16T10:46:12+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 823.25 from the earlier version. The revised execution shows 823.20.
+EV-255550,,CN-195589,2026-11-16T11:25:06+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-149774,TRD-29784,CN-844024,2026-11-16T11:35:36+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-18 from the earlier version. The revised execution shows 2026-11-17.
+EV-257938,TRD-39328,CN-929683,2026-11-16T11:42:16+05:30,amendment_log,The broker sent an amendment changing side from BUY to SELL. The internal update is still queued.
+EV-844747,TRD-76763,CN-971653,2026-11-16T11:55:15+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-343591,TRD-35201,,2026-11-16T12:15:32+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-679904,TRD-81944,CN-251916,2026-11-16T12:28:14+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-652458,TRD-32061,CN-959865,2026-11-16T12:47:16+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-509988,,CN-154624,2026-11-16T13:33:26+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-918663,TRD-65016,CN-228141,2026-11-16T13:40:26+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-385375,TRD-81457,CN-653625,2026-11-16T13:47:25+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 438.15 from the earlier version. The revised execution shows 437.40.
+EV-846315,TRD-45525,CN-964775,2026-11-16T14:13:16+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 68.95 from the earlier version. The revised execution shows 68.20.
+EV-222095,TRD-40534,CN-607140,2026-11-16T14:39:46+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-466030,,CN-457147,2026-11-16T14:59:39+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-373177,TRD-82650,CN-579056,2026-11-17T10:06:00+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 442.05 from the earlier version. The revised execution shows 442.00.
+EV-634957,TRD-52227,,2026-11-17T10:13:49+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-868232,TRD-47434,CN-992957,2026-11-17T10:26:23+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-558198,TRD-36717,,2026-11-17T10:32:48+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-742087,TRD-96200,,2026-11-17T10:52:38+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-834302,TRD-54481,CN-471699,2026-11-17T11:05:22+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-18 to 2026-11-19. The internal update is still queued.
+EV-994407,TRD-20718,CN-483552,2026-11-17T11:10:49+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-19 from the earlier version. The revised execution shows 2026-11-18.
+EV-155251,TRD-77993,CN-416290,2026-11-17T11:37:10+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-280451,,CN-446225,2026-11-17T11:48:54+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-952466,TRD-37279,CN-909247,2026-11-17T12:47:57+05:30,amendment_log,The broker sent an amendment changing price_inr from 823.00 to 822.50. The internal update is still queued.
+EV-639832,TRD-38328,CN-614267,2026-11-17T13:09:00+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 1117.95 from the earlier version. The revised execution shows 1119.20.
+EV-608668,TRD-48017,,2026-11-17T13:47:51+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-798525,TRD-81130,,2026-11-17T14:05:04+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-891210,TRD-97476,,2026-11-17T14:51:48+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-576854,TRD-51136,CN-727685,2026-11-17T14:59:44+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-18 to 2026-11-19. The internal update is still queued.
+EV-517368,TRD-21689,CN-341575,2026-11-18T09:54:21+05:30,broker_email,The broker acknowledged that the confirmation used quantity 170 from the earlier version. The revised execution shows 120.
+EV-814460,TRD-23147,CN-295279,2026-11-18T10:05:39+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 254.70 from the earlier version. The revised execution shows 253.70.
+EV-430620,TRD-89188,,2026-11-18T10:18:48+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-570598,,CN-368895,2026-11-18T10:24:45+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-914000,TRD-75475,CN-987534,2026-11-18T11:09:50+05:30,broker_email,The broker acknowledged that the confirmation used quantity 550 from the earlier version. The revised execution shows 500.
+EV-591057,TRD-52370,CN-900105,2026-11-18T11:35:55+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 356.80 from the earlier version. The revised execution shows 358.05.
+EV-963323,TRD-40478,CN-867374,2026-11-18T12:14:40+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-20 from the earlier version. The revised execution shows 2026-11-19.
+EV-686505,TRD-81864,CN-148448,2026-11-18T12:40:36+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 435.15 from the earlier version. The revised execution shows 434.40.
+EV-222845,,CN-291823,2026-11-18T13:46:56+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-727299,TRD-21076,CN-880691,2026-11-18T14:46:20+05:30,amendment_log,The broker sent an amendment changing side from BUY to SELL. The internal update is still queued.
+EV-690668,,CN-146034,2026-11-18T14:57:28+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-423003,TRD-91494,CN-115118,2026-11-19T10:00:54+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-904317,TRD-44618,CN-600458,2026-11-19T10:51:52+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-170547,TRD-41899,CN-420186,2026-11-19T11:04:44+05:30,amendment_log,The broker sent an amendment changing quantity from 120 to 145. The internal update is still queued.
+EV-392656,TRD-38541,,2026-11-19T12:10:15+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-346257,TRD-77847,,2026-11-19T12:21:15+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-832849,TRD-26274,CN-876871,2026-11-19T12:47:50+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-20 to 2026-11-23. The internal update is still queued.
+EV-495831,,CN-117377,2026-11-19T13:13:35+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-365291,,CN-505084,2026-11-19T13:39:07+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-232617,TRD-72440,CN-889486,2026-11-19T13:54:53+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-792143,TRD-75108,CN-755205,2026-11-19T14:18:04+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-146874,TRD-43580,CN-726840,2026-11-19T14:44:52+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-391110,TRD-90294,CN-967870,2026-11-20T10:18:57+05:30,broker_email,The broker acknowledged that the confirmation used quantity 100 from the earlier version. The revised execution shows 50.
+EV-237026,,CN-852841,2026-11-20T10:43:56+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-271864,TRD-62671,CN-792749,2026-11-20T10:59:12+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 361.25 from the earlier version. The revised execution shows 361.20.
+EV-927592,TRD-66763,CN-188964,2026-11-20T11:10:54+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-623007,TRD-59322,CN-902927,2026-11-20T11:30:03+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-698937,TRD-95784,CN-229466,2026-11-20T11:44:57+05:30,amendment_log,The broker sent an amendment changing side from SELL to BUY. The internal update is still queued.
+EV-879631,TRD-66009,CN-194380,2026-11-20T12:23:57+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-243788,TRD-81851,CN-533525,2026-11-20T12:30:07+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 438.10 from the earlier version. The revised execution shows 438.05.
+EV-721586,TRD-28870,,2026-11-20T12:41:08+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-576787,TRD-74512,CN-588173,2026-11-20T13:47:09+05:30,broker_email,The broker acknowledged that the confirmation used quantity 40 from the earlier version. The revised execution shows 50.
+EV-717328,TRD-41337,CN-386320,2026-11-20T14:37:54+05:30,broker_email,The broker acknowledged that the confirmation used quantity 990 from the earlier version. The revised execution shows 1000.
+EV-450302,TRD-39472,,2026-11-20T14:46:11+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-459088,TRD-21132,CN-567863,2026-11-20T14:58:52+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-845093,TRD-92951,CN-347499,2026-11-20T15:06:14+05:30,broker_email,The broker acknowledged that the confirmation used quantity 90 from the earlier version. The revised execution shows 100.
+EV-588119,TRD-73326,CN-133454,2026-11-23T09:54:19+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 824.80 from the earlier version. The revised execution shows 826.05.
+EV-577116,TRD-85248,CN-901424,2026-11-23T10:44:02+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-25 from the earlier version. The revised execution shows 2026-11-24.
+EV-369148,TRD-20362,CN-164300,2026-11-23T10:51:23+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-970914,TRD-54069,CN-385971,2026-11-23T11:37:44+05:30,broker_email,The broker acknowledged that the confirmation used quantity 525 from the earlier version. The revised execution shows 500.
+EV-343417,TRD-78517,CN-696542,2026-11-23T11:49:38+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 361.80 from the earlier version. The revised execution shows 362.30.
+EV-220105,TRD-90121,CN-686965,2026-11-23T11:55:31+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-24 to 2026-11-25. The internal update is still queued.
+EV-979463,TRD-34784,CN-442494,2026-11-23T12:17:28+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 1122.70 from the earlier version. The revised execution shows 1121.70.
+EV-771760,,CN-257819,2026-11-23T13:45:32+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-585667,TRD-97521,CN-760432,2026-11-23T14:00:11+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 436.65 from the earlier version. The revised execution shows 436.60.
+EV-279534,TRD-21372,CN-809181,2026-11-23T14:05:13+05:30,amendment_log,The broker sent an amendment changing quantity from 750 to 775. The internal update is still queued.
+EV-294466,TRD-68946,,2026-11-23T14:25:58+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-681150,TRD-87585,CN-934202,2026-11-23T14:38:06+05:30,broker_email,The broker acknowledged that the confirmation used quantity 275 from the earlier version. The revised execution shows 250.
+EV-593624,TRD-31837,CN-237276,2026-11-23T14:46:18+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-894051,TRD-53925,CN-693494,2026-11-23T15:05:04+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 437.20 from the earlier version. The revised execution shows 436.45.
+EV-581663,TRD-62648,CN-886798,2026-11-24T10:39:07+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-265699,TRD-36299,,2026-11-24T11:03:52+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-588509,TRD-93877,CN-389535,2026-11-24T11:10:15+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-701930,TRD-22594,CN-231091,2026-11-24T11:25:06+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-26 from the earlier version. The revised execution shows 2026-11-25.
+EV-516007,TRD-71731,CN-670849,2026-11-24T11:43:47+05:30,amendment_log,The broker sent an amendment changing price_inr from 1120.55 to 1120.60. The internal update is still queued.
+EV-860678,TRD-49554,CN-622203,2026-11-24T12:17:18+05:30,broker_email,The broker acknowledged that the confirmation used quantity 110 from the earlier version. The revised execution shows 120.
+EV-111863,TRD-88819,CN-750832,2026-11-24T12:30:09+05:30,broker_email,The broker acknowledged that the confirmation used quantity 275 from the earlier version. The revised execution shows 250.
+EV-640565,TRD-75931,CN-173357,2026-11-24T12:34:37+05:30,amendment_log,The broker sent an amendment changing price_inr from 2951.55 to 2951.60. The internal update is still queued.
+EV-458010,TRD-36582,CN-473123,2026-11-24T12:41:28+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 437.15 from the earlier version. The revised execution shows 437.65.
+EV-216776,TRD-58835,CN-610013,2026-11-24T13:06:57+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-26 from the earlier version. The revised execution shows 2026-11-25.
+EV-959302,TRD-58364,CN-801233,2026-11-24T13:28:51+05:30,amendment_log,The broker sent an amendment changing side from BUY to SELL. The internal update is still queued.
+EV-976645,TRD-67666,CN-429244,2026-11-24T13:34:27+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-26 from the earlier version. The revised execution shows 2026-11-25.
+EV-111883,TRD-91371,CN-728312,2026-11-24T13:39:40+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-364147,TRD-85165,CN-778440,2026-11-24T13:45:57+05:30,broker_email,The broker acknowledged that the confirmation used quantity 800 from the earlier version. The revised execution shows 750.
+EV-273992,TRD-54216,CN-797540,2026-11-24T14:18:51+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-25 to 2026-11-26. The internal update is still queued.
+EV-500344,TRD-68437,CN-387368,2026-11-24T14:32:35+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-199123,TRD-57174,CN-502185,2026-11-24T14:57:36+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-833181,TRD-86487,CN-308949,2026-11-24T15:04:30+05:30,broker_email,The broker acknowledged that the confirmation used quantity 110 from the earlier version. The revised execution shows 120.
+EV-772686,TRD-90002,CN-332548,2026-11-25T09:47:44+05:30,amendment_log,The broker sent an amendment changing side from BUY to SELL. The internal update is still queued.
+EV-930680,TRD-95546,CN-107084,2026-11-25T10:20:15+05:30,broker_email,The broker acknowledged that the confirmation used quantity 740 from the earlier version. The revised execution shows 750.
+EV-847786,,CN-380455,2026-11-25T10:25:29+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-890857,TRD-89853,CN-264190,2026-11-25T10:31:37+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 2951.35 from the earlier version. The revised execution shows 2950.60.
+EV-919177,TRD-85980,CN-478201,2026-11-25T10:51:14+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-882262,TRD-60285,CN-740771,2026-11-25T10:59:08+05:30,broker_email,The broker acknowledged that the confirmation used quantity 525 from the earlier version. The revised execution shows 500.
+EV-309104,TRD-56209,CN-592757,2026-11-25T11:12:07+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-27 from the earlier version. The revised execution shows 2026-11-26.
+EV-757742,TRD-42554,,2026-11-25T11:18:57+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-763478,TRD-38108,CN-872205,2026-11-25T11:36:07+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-863500,,CN-445676,2026-11-25T12:09:36+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-289876,TRD-65841,CN-174322,2026-11-25T12:16:44+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-27 from the earlier version. The revised execution shows 2026-11-26.
+EV-394941,TRD-48976,,2026-11-25T12:23:49+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-786183,TRD-63881,CN-569910,2026-11-25T13:01:14+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-791995,TRD-28308,CN-154935,2026-11-25T13:22:06+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 363.75 from the earlier version. The revised execution shows 362.75.
+EV-809622,TRD-22280,CN-317849,2026-11-25T14:25:22+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 68.80 from the earlier version. The revised execution shows 68.05.
+EV-507248,TRD-32540,CN-322685,2026-11-25T14:32:01+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-26 to 2026-11-27. The internal update is still queued.
+EV-171591,TRD-27333,CN-989143,2026-11-25T15:04:29+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-667025,TRD-49145,CN-561485,2026-11-26T10:32:41+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-30 from the earlier version. The revised execution shows 2026-11-27.
+EV-533627,TRD-97480,CN-150644,2026-11-26T10:38:35+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-760089,TRD-94214,CN-562854,2026-11-26T10:52:09+05:30,amendment_log,The broker sent an amendment changing side from SELL to BUY. The internal update is still queued.
+EV-388790,TRD-57571,CN-942562,2026-11-26T10:58:02+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-30 from the earlier version. The revised execution shows 2026-11-27.
+EV-754266,TRD-73425,CN-119654,2026-11-26T11:12:00+05:30,broker_email,The broker acknowledged that the confirmation used quantity 300 from the earlier version. The revised execution shows 250.
+EV-685608,TRD-96432,CN-607581,2026-11-26T11:24:07+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-11-30 from the earlier version. The revised execution shows 2026-11-27.
+EV-484912,TRD-43225,CN-128674,2026-11-26T11:29:21+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-401413,TRD-32999,CN-718173,2026-11-26T11:42:10+05:30,amendment_log,The broker sent an amendment changing settlement_date from 2026-11-27 to 2026-11-30. The internal update is still queued.
+EV-580151,TRD-37046,CN-353499,2026-11-26T11:50:28+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-974711,TRD-33980,,2026-11-26T12:16:54+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-481141,TRD-31317,,2026-11-26T12:56:21+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-727230,TRD-44690,CN-489454,2026-11-26T13:01:26+05:30,amendment_log,The broker sent an amendment changing price_inr from 1117.55 to 1118.55. The internal update is still queued.
+EV-443899,,CN-780637,2026-11-26T13:06:46+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-676979,,CN-633356,2026-11-26T13:58:52+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-290516,TRD-75497,CN-694086,2026-11-26T14:14:25+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-629769,,CN-213106,2026-11-26T14:31:16+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-755652,,CN-498387,2026-11-26T15:06:10+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-708290,TRD-30690,CN-176559,2026-11-27T10:12:58+05:30,amendment_log,The broker sent an amendment changing quantity from 50 to 75. The internal update is still queued.
+EV-279701,TRD-21908,CN-133608,2026-11-27T10:38:07+05:30,amendment_log,The broker sent an amendment changing side from SELL to BUY. The internal update is still queued.
+EV-341908,TRD-36651,,2026-11-27T10:51:28+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-303013,TRD-94766,CN-319834,2026-11-27T10:58:49+05:30,broker_email,The broker acknowledged that the confirmation used quantity 100 from the earlier version. The revised execution shows 50.
+EV-654687,TRD-83717,CN-797273,2026-11-27T11:50:53+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-12-01 from the earlier version. The revised execution shows 2026-11-30.
+EV-796731,TRD-98234,CN-578914,2026-11-27T12:03:15+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-507765,TRD-49811,CN-834541,2026-11-27T12:29:08+05:30,broker_email,The broker acknowledged that the confirmation used quantity 275 from the earlier version. The revised execution shows 250.
+EV-522699,TRD-90635,CN-560403,2026-11-27T12:34:50+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-618284,TRD-67831,CN-612572,2026-11-27T13:20:46+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-683822,TRD-29085,CN-914289,2026-11-27T13:28:23+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-509828,TRD-81171,CN-873420,2026-11-27T14:06:50+05:30,amendment_log,The broker sent an amendment changing quantity from 100 to 150. The internal update is still queued.
+EV-387383,TRD-28432,CN-154677,2026-11-27T14:46:44+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-141197,TRD-20927,CN-305480,2026-11-27T14:50:33+05:30,broker_email,The broker acknowledged that the confirmation used side BUY from the earlier version. The revised execution shows SELL.
+EV-460128,TRD-23973,CN-538273,2026-11-30T10:33:27+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 248.50 from the earlier version. The revised execution shows 247.50.
+EV-802146,TRD-92732,CN-847416,2026-11-30T10:38:56+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-665567,TRD-97791,CN-549586,2026-11-30T10:58:06+05:30,broker_email,The broker acknowledged that the confirmation used side SELL from the earlier version. The revised execution shows BUY.
+EV-859440,TRD-88511,,2026-11-30T11:10:51+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-318214,TRD-34448,CN-710728,2026-11-30T11:36:26+05:30,broker_email,The broker acknowledged that the confirmation used settlement_date 2026-12-02 from the earlier version. The revised execution shows 2026-12-01.
+EV-461186,TRD-57130,CN-249422,2026-11-30T11:50:56+05:30,broker_email,The broker acknowledged that the confirmation used quantity 125 from the earlier version. The revised execution shows 100.
+EV-731229,TRD-44938,CN-506191,2026-11-30T12:02:34+05:30,broker_email,The broker acknowledged that the confirmation used quantity 775 from the earlier version. The revised execution shows 750.
+EV-980328,TRD-48475,CN-540912,2026-11-30T12:56:22+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 2951.70 from the earlier version. The revised execution shows 2952.20.
+EV-264737,,CN-320967,2026-11-30T13:52:43+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-798280,TRD-21128,,2026-11-30T14:13:23+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-230381,TRD-67057,CN-235644,2026-11-30T14:31:16+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-428018,TRD-24515,CN-753897,2026-12-01T09:59:39+05:30,review_log,The desk requested the original execution record. No response has arrived.
+EV-157984,TRD-79697,CN-691647,2026-12-01T10:44:47+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 186.20 from the earlier version. The revised execution shows 187.45.
+EV-703815,,CN-360464,2026-12-01T10:50:37+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-503452,TRD-27398,CN-645908,2026-12-01T11:36:19+05:30,broker_email,The broker acknowledged that the confirmation used quantity 90 from the earlier version. The revised execution shows 100.
+EV-364865,TRD-24889,,2026-12-01T11:50:52+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-626389,TRD-55004,,2026-12-01T12:35:17+05:30,inbox_log,No confirmation was received by the review cutoff.
+EV-303901,TRD-78624,CN-752824,2026-12-01T13:40:17+05:30,amendment_log,The broker sent an amendment changing price_inr from 2947.60 to 2947.65. The internal update is still queued.
+EV-930505,,CN-678502,2026-12-01T13:54:19+05:30,booking_log,No internal booking was found by the review cutoff.
+EV-830383,TRD-63659,CN-548238,2026-12-01T14:00:53+05:30,broker_email,The broker acknowledged that the confirmation used quantity 170 from the earlier version. The revised execution shows 120.
+EV-857177,TRD-26855,CN-152058,2026-12-01T14:31:15+05:30,amendment_log,The broker sent an amendment changing side from BUY to SELL. The internal update is still queued.
+EV-715870,TRD-77323,CN-378424,2026-12-01T14:39:52+05:30,broker_email,The broker acknowledged that the confirmation used price_inr 71.20 from the earlier version. The revised execution shows 70.45.

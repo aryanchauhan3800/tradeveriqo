@@ -1,41 +1,401 @@
-import React from "react";
-import { Activity, AlertCircle, ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight,
-  Bell, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, ChevronLeft,
-  ChevronRight, CircleHelp, Clock3, Download, FileCheck2, FileText, Filter,
-  LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, UploadCloud, Users, Wallet,
-  X, Zap, ChartNoAxesCombined, RefreshCw, Eye, FileSearch, CircleUserRound,
-  CalendarDays, CircleAlert, CheckCheck, Database, ScanText, Bot, Send,
-  ClipboardList, Building2, Mail, PanelLeftClose, ArrowUpDown } from "lucide-react";
+import React, { useState } from "react";
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  Download,
+  MoreHorizontal,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react";
+import { Paged, Toolbar, search } from "../../components/Records.jsx";
+import { volumes } from "../../data/workspace.js";
+import { exportRows } from "../../api.js";
 import { DashboardMetricCard } from "./DashboardMetricCard.jsx";
 import { ActivityChart, MatchRateRing, VolumeChart } from "./WorkspaceCharts.jsx";
-import { Status, Priority, SectionHeading, MetricCard, EmptyState, Field, Toggle } from "../../components/common.jsx";
+import { Status, Priority, SectionHeading, EmptyState } from "../../components/common.jsx";
 
-export function Overview({trades,exceptions,matched,unmatched,pending,go,setSelectedTrade,setSelectedException,setModal}){
-  const recent=trades.slice(0,5);
-  return <><section className="overview-hero">
-    <div className="hero-copy"><div className="workspace-label"><i/> Northstar Ventures</div>
-      <h1>Trade operations<br/><em>overview.</em></h1>
-      <p>Monitor matching activity and resolve trade exceptions across your workspace.</p>
-      <div className="heading-actions"><button className="btn primary" onClick={()=>go("Documents")}><Plus size={16}/> Upload documents</button><button className="btn secondary" onClick={()=>go("Reports & analytics")}>View report <ArrowUpRight size={15}/></button></div>
-    </div>
-    <button className="sculpture-control" onClick={()=>window.dispatchEvent(new Event("sculpture-morph"))}><RefreshCw size={14}/> Morph sculpture</button>
-  </section>
-  <div className="overview-section-title"><h2>Workspace performance</h2><button className="text-link" onClick={()=>go("Exceptions")}>Review exceptions <ArrowRight size={14}/></button></div>
+function Range({ days, setDays }) {
+  return (
+    <select
+      aria-label="Trade dates"
+      className="select compact"
+      value={days}
+      onChange={(e) => setDays(Number(e.target.value))}
+    >
+      <option value={0}>All dates</option>
+      <option value={7}>Last 7 trading days</option>
+      <option value={14}>Last 14 trading days</option>
+    </select>
+  );
+}
+function summarize(trades) {
+  const matched = trades.filter((t) => t.status === "Matched").length;
+  const missing = trades.filter((t) => t.status === "Missing").length;
+  return {
+    matched,
+    missing,
+    unmatched: trades.length - matched - missing,
+    rate: Number(((100 * matched) / trades.length).toFixed(1)),
+  };
+}
+function Metrics({ trades, exceptions, open }) {
+  const { matched, rate } = summarize(trades);
+  return (
     <div className="metrics-grid">
-      <DashboardMetricCard label="Total trades processed" value="1,284" change="+12.8%" foot="vs. previous week" icon={BriefcaseBusiness} tone="blue"/>
-      <DashboardMetricCard label="Successfully matched" value="96.4%" change="+2.4%" foot="vs. previous week" icon={CheckCircle2} tone="green"/>
-      <DashboardMetricCard label="Open exceptions" value={String(exceptions.filter(e=>e.status!=="Resolved").length).padStart(2,"0")} change="Needs review" foot="2 high priority" icon={AlertCircle} tone="orange"/>
-      <DashboardMetricCard label="Avg. match time" value="1.8s" change="−18.2%" foot="vs. previous week" icon={Zap} tone="purple"/>
+      <DashboardMetricCard
+        label="Total cases"
+        value={trades.length.toLocaleString("en-US")}
+        change={trades.filter((t) => t.internal).length + " internal"}
+        foot={trades.filter((t) => t.broker).length + " broker"}
+        icon={BriefcaseBusiness}
+      />
+      <DashboardMetricCard
+        label="Match rate"
+        value={rate + "%"}
+        change={matched + " matched"}
+        foot="exact comparisons"
+        icon={CheckCircle2}
+        tone="green"
+      />
+      <DashboardMetricCard
+        label="Active exceptions"
+        value={open.length}
+        change={open.filter((e) => e.priority === "High").length + " high priority"}
+        foot="awaiting resolution"
+        icon={AlertCircle}
+        tone="orange"
+      />
+      <DashboardMetricCard
+        label="Resolved exceptions"
+        value={exceptions.length - open.length}
+        change={exceptions.length + " total"}
+        foot="exceptions detected"
+        icon={ShieldCheck}
+        tone="purple"
+      />
     </div>
-    <div className="dashboard-grid"><div className="panel chart-panel"><div className="panel-heading"><div><h3>Trade processing activity</h3><p>Matched trades and exceptions over time</p></div><select className="select compact"><option>Last 7 days</option><option>Last 30 days</option></select></div><div className="chart-legend"><span><i className="legend-blue"/>Matched trades</span><span><i className="legend-orange"/>Exceptions</span></div><ActivityChart/></div>
-      <div className="panel status-panel"><div className="panel-heading"><div><h3>Matching overview</h3><p>Current processing status</p></div><button className="more-btn" onClick={()=>go("Trade matching")}><MoreHorizontal size={19}/></button></div><MatchRateRing rate={96.4}/><div className="status-breakdown"><div><span><i className="legend-green"/>Matched</span><b>{matched+85}</b></div><div><span><i className="legend-orange"/>Unmatched</span><b>{unmatched}</b></div><div><span><i className="legend-gray"/>Pending</span><b>{pending}</b></div></div><button className="text-link" onClick={()=>go("Trade matching")}>View all trades <ArrowRight size={14}/></button></div></div>
-    <div className="lower-grid"><div className="panel table-panel"><div className="panel-heading"><div><h3>Recent trade activity</h3><p>Latest trades processed by the platform</p></div><button className="text-link" onClick={()=>go("Trade matching")}>View all <ArrowRight size={14}/></button></div><TradeTable trades={recent} onSelect={setSelectedTrade} compact/></div><div className="panel exceptions-panel"><div className="panel-heading"><div><h3>Priority exceptions</h3><p>Items requiring your attention</p></div><button className="more-btn" onClick={()=>go("Exceptions")}><MoreHorizontal size={19}/></button></div>{exceptions.filter(e=>e.status!=="Resolved").slice(0,3).map(e=><button className="exception-mini" key={e.id} onClick={()=>setSelectedException(e)}><div className="exception-mini-icon"><AlertCircle size={16}/></div><div className="exception-mini-content"><b>{e.issue}</b><span>{e.trade} · {e.counterparty}</span><small>{e.age}</small></div><Priority value={e.priority}/></button>)}<button className="text-link full-link" onClick={()=>go("Exceptions")}>View exception queue <ArrowRight size={14}/></button></div></div>
-  </>
+  );
+}
+export function Overview({ trades, exceptions, open, go, setSelectedTrade, setSelectedException }) {
+  const [days, setDays] = useState(0);
+  const { matched, unmatched, missing, rate } = summarize(trades);
+  const recent = trades.slice(0, 5);
+  return (
+    <>
+      <section className="overview-hero">
+        <div className="hero-copy">
+          <div className="workspace-label">
+            <i /> INR · Private workspace
+          </div>
+          <h1>
+            Trade operations
+            <br />
+            <em>overview.</em>
+          </h1>
+          <p>Monitor matching activity and resolve trade exceptions across your workspace.</p>
+          <div className="heading-actions">
+            <button className="btn primary" onClick={() => go("Documents")}>
+              <Plus size={16} /> Upload documents
+            </button>
+            <button className="btn secondary" onClick={() => go("Reports & analytics")}>
+              View report <ArrowUpRight size={15} />
+            </button>
+          </div>
+        </div>
+        <button
+          className="sculpture-control"
+          onClick={() => window.dispatchEvent(new Event("sculpture-morph"))}
+        >
+          <RefreshCw size={14} /> Morph sculpture
+        </button>
+      </section>
+      <div className="overview-section-title">
+        <h2>Workspace performance</h2>
+        <button className="text-link" onClick={() => go("Exceptions")}>
+          Review exceptions <ArrowRight size={14} />
+        </button>
+      </div>
+      <Metrics trades={trades} exceptions={exceptions} open={open} />
+      <div className="dashboard-grid">
+        <div className="panel chart-panel">
+          <div className="panel-heading">
+            <div>
+              <h3>Trade processing activity</h3>
+              <p>Matched trades and exceptions over time</p>
+            </div>
+            <Range days={days} setDays={setDays} />
+          </div>
+          <div className="chart-legend">
+            <span>
+              <i className="legend-blue" />
+              Matched trades
+            </span>
+            <span>
+              <i className="legend-orange" />
+              Exceptions
+            </span>
+          </div>
+          <ActivityChart volumeData={volumes(trades, days)} />
+        </div>
+        <div className="panel status-panel">
+          <div className="panel-heading">
+            <div>
+              <h3>Matching overview</h3>
+              <p>Current processing status</p>
+            </div>
+            <button className="more-btn" onClick={() => go("Trade matching")}>
+              <MoreHorizontal size={19} />
+            </button>
+          </div>
+          <MatchRateRing rate={rate} />
+          <div className="status-breakdown">
+            <div>
+              <span>
+                <i className="legend-green" />
+                Matched
+              </span>
+              <b>{matched}</b>
+            </div>
+            <div>
+              <span>
+                <i className="legend-orange" />
+                Field mismatch
+              </span>
+              <b>{unmatched}</b>
+            </div>
+            <div>
+              <span>
+                <i className="legend-gray" />
+                Missing side
+              </span>
+              <b>{missing}</b>
+            </div>
+          </div>
+          <button className="text-link" onClick={() => go("Trade matching")}>
+            View all trades <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+      <div className="lower-grid">
+        <div className="panel table-panel">
+          <div className="panel-heading">
+            <div>
+              <h3>Recent trade activity</h3>
+              <p>Latest trades processed by the platform</p>
+            </div>
+            <button className="text-link" onClick={() => go("Trade matching")}>
+              View all <ArrowRight size={14} />
+            </button>
+          </div>
+          <TradeTable trades={recent} onSelect={setSelectedTrade} compact />
+        </div>
+        <div className="panel exceptions-panel">
+          <div className="panel-heading">
+            <div>
+              <h3>Priority exceptions</h3>
+              <p>Items requiring your attention</p>
+            </div>
+            <button className="more-btn" onClick={() => go("Exceptions")}>
+              <MoreHorizontal size={19} />
+            </button>
+          </div>
+          {open.slice(0, 3).map((e) => (
+            <button className="exception-mini" key={e.key} onClick={() => setSelectedException(e)}>
+              <div className="exception-mini-icon">
+                <AlertCircle size={16} />
+              </div>
+              <div className="exception-mini-content">
+                <b>{e.issue}</b>
+                <span>
+                  {e.trade} · {e.counterparty}
+                </span>
+                <small>{e.date}</small>
+              </div>
+              <Priority value={e.priority} />
+            </button>
+          ))}
+          <button className="text-link full-link" onClick={() => go("Exceptions")}>
+            View exception queue <ArrowRight size={14} />
+          </button>
+        </div>
+      </div>
+    </>
+  );
 }
 
-export function TradeTable({trades,onSelect,compact=false}){return <div className="table-scroll"><table className="data-table"><thead><tr><th>TRADE ID</th><th>COUNTERPARTY</th><th>INSTRUMENT</th><th>QUANTITY</th><th>PRICE</th><th>STATUS</th><th></th></tr></thead><tbody>{trades.map(t=><tr key={t.id} onClick={()=>onSelect(t)} className="click-row"><td><b className="mono">{t.id}</b></td><td>{t.counterparty}</td><td>{t.instrument}</td><td>{t.quantity}</td><td className="price-cell">{t.price}</td><td><Status value={t.status}/></td><td><ChevronRight size={16} className="row-chevron"/></td></tr>)}</tbody></table>{trades.length===0&&<EmptyState title="No trades found" description="Try changing your search or filter."/>}</div>}
+export function TradeTable({ trades, onSelect, compact = false }) {
+  return (
+    <div className="table-scroll">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>TRADE ID</th>
+            <th>COUNTERPARTY</th>
+            <th>INSTRUMENT</th>
+            <th>QUANTITY</th>
+            <th>PRICE</th>
+            <th>STATUS</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {trades.map((t) => (
+            <tr key={t.key} onClick={() => onSelect(t)} className="click-row">
+              <td>
+                <button className="mono record-link">{t.id}</button>
+                {!compact && <small className="cell-sub">{t.date}</small>}
+              </td>
+              <td>{t.counterparty}</td>
+              <td>{t.instrument}</td>
+              <td>{t.quantity}</td>
+              <td className="price-cell">{t.price}</td>
+              <td>
+                <Status value={t.status} />
+              </td>
+              <td>
+                <ChevronRight size={16} className="row-chevron" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {trades.length === 0 && (
+        <EmptyState title="No trades found" description="Try changing your search or filter." />
+      )}
+    </div>
+  );
+}
 
-export function TradesPage({trades,query,setQuery,filter,setFilter,setSelectedTrade,setModal}){return <><SectionHeading eyebrow="TRADE OPERATIONS" title="Trade matching" description="Monitor, compare and validate broker confirmations against internal trade records." action={<button className="btn primary" onClick={()=>setModal("newTrade")}><Plus size={16}/> New trade</button>}/><div className="metrics-strip"><div><span>Total trades</span><b>1,284</b></div><div><span>Matched</span><b className="green-text">1,238</b></div><div><span>Unmatched</span><b className="orange-text">32</b></div><div><span>Pending</span><b>14</b></div></div><div className="panel table-panel full-table"><div className="table-toolbar"><div className="search-box"><Search size={16}/><input className="search-input" placeholder="Search trade ID, counterparty or instrument..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery("")}><X size={14}/></button>}</div><div className="toolbar-actions"><select className="select" value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option><option>Matched</option><option>Unmatched</option><option>Pending</option></select><button className="btn secondary small" onClick={()=>setFilter("All")}><SlidersHorizontal size={15}/> Reset</button><button className="icon-btn bordered" onClick={()=>setQuery("")}><Download size={16}/></button></div></div><TradeTable trades={trades} onSelect={setSelectedTrade}/><div className="table-bottom"><span>Showing <b>{trades.length}</b> records</span><div className="pagination"><button disabled><ChevronLeft size={15}/></button><button className="current">1</button><button>2</button><button>3</button><button><ChevronRight size={15}/></button></div></div></div></>}
-
-export function ReportsPage({trades,exceptions,dateRange,setDateRange}){return <><SectionHeading eyebrow="PERFORMANCE & INSIGHTS" title="Reports & analytics" description="Understand matching performance, exception trends and operational efficiency." action={<button className="btn secondary" onClick={()=>window.print()}><Download size={15}/> Export report</button>}/><div className="report-toolbar"><span><CalendarDays size={15}/> Reporting period</span><select className="select" value={dateRange} onChange={e=>setDateRange(e.target.value)}><option>Last 7 days</option><option>Last 30 days</option><option>Last 90 days</option></select></div><div className="metrics-grid"><MetricCard label="Total trades" value="1,284" change="+12.8%" foot="vs. prior period" icon={BriefcaseBusiness}/><MetricCard label="Match rate" value="96.4%" change="+2.4%" foot="vs. prior period" icon={CheckCircle2} tone="green"/><MetricCard label="Exceptions resolved" value="94.2%" change="+5.1%" foot="vs. prior period" icon={ShieldCheck} tone="purple"/><MetricCard label="Avg. resolution time" value="24 min" change="−11.3%" foot="vs. prior period" icon={Clock3} tone="orange"/></div><div className="dashboard-grid"><div className="panel chart-panel"><div className="panel-heading"><div><h3>Trade processing trend</h3><p>Daily matching volume</p></div></div><VolumeChart/></div><div className="panel report-summary"><h3>Operational summary</h3><p>Current workspace snapshot</p><div><span>Active trades in view</span><b>{trades.length}</b></div><div><span>Open exceptions</span><b>{exceptions.filter(e=>e.status!=="Resolved").length}</b></div><div><span>Resolved exceptions</span><b className="green-text">{exceptions.filter(e=>e.status==="Resolved").length}</b></div><div><span>Data quality</span><b>98.7%</b></div></div></div></>}
+export function TradesPage({
+  trades,
+  query,
+  setQuery,
+  filter,
+  setFilter,
+  setSelectedTrade,
+  setModal,
+  busy,
+  update,
+}) {
+  const { matched, unmatched, missing } = summarize(trades);
+  const rows = trades.filter((t) => (filter === "All" || t.status === filter) && search(t, query));
+  return (
+    <>
+      <SectionHeading
+        eyebrow="TRADE OPERATIONS"
+        title="Trade matching"
+        description="Compare broker confirmations against internal records. Select a trade to inspect both sides."
+        action={
+          <div className="heading-actions">
+            <button
+              className="btn secondary"
+              disabled={busy}
+              onClick={() => update("match", {}, "Matching completed.")}
+            >
+              <RefreshCw size={15} /> Run matching
+            </button>
+            <button className="btn primary" onClick={() => setModal("newTrade")}>
+              <Plus size={16} /> New trade
+            </button>
+          </div>
+        }
+      />
+      <div className="metrics-strip">
+        <div>
+          <span>Total cases</span>
+          <b>{trades.length}</b>
+        </div>
+        <div>
+          <span>Matched</span>
+          <b>{matched}</b>
+        </div>
+        <div>
+          <span>Field mismatches</span>
+          <b>{unmatched}</b>
+        </div>
+        <div>
+          <span>Missing records</span>
+          <b>{missing}</b>
+        </div>
+      </div>
+      <div className="panel table-panel full-table">
+        <Toolbar
+          {...{ query, setQuery, filter, setFilter, rows }}
+          name="trades"
+          options={["Matched", "Unmatched", "Missing"]}
+        />
+        <Paged key={filter + query} rows={rows}>
+          {(slice) => <TradeTable trades={slice} onSelect={setSelectedTrade} />}
+        </Paged>
+      </div>
+    </>
+  );
+}
+export function ReportsPage({ trades, exceptions }) {
+  const [days, setDays] = useState(0);
+  const dates = new Set([...new Set(trades.map((t) => t.date))].slice(0, days || undefined));
+  const selected = trades.filter((t) => dates.has(t.date));
+  const issues = exceptions.filter((e) => dates.has(e.date));
+  const { matched, unmatched } = summarize(selected);
+  const data = volumes(selected, 0);
+  return (
+    <>
+      <SectionHeading
+        eyebrow="PERFORMANCE & INSIGHTS"
+        title="Reports & analytics"
+        description="Daily reconciliation results by execution date, with current review status."
+        action={
+          <button className="btn secondary" onClick={() => exportRows("daily-results", data)}>
+            <Download size={15} /> Export daily CSV
+          </button>
+        }
+      />
+      <div className="report-toolbar">
+        <span>
+          <CalendarDays size={15} /> Reporting period
+        </span>
+        <Range days={days} setDays={setDays} />
+      </div>
+      <Metrics trades={selected} exceptions={issues} open={issues.filter((e) => e.status !== "Resolved")} />
+      <div className="dashboard-grid">
+        <div className="panel chart-panel">
+          <div className="panel-heading">
+            <div>
+              <h3>Trade processing trend</h3>
+              <p>Matched trades and exceptions</p>
+            </div>
+          </div>
+          <VolumeChart volumeData={data} />
+        </div>
+        <div className="panel report-summary">
+          <h3>Matching results</h3>
+          <p>
+            {selected.at(-1).date} – {selected[0].date}
+          </p>
+          <div>
+            <span>Matched</span>
+            <b>{matched}</b>
+          </div>
+          <div>
+            <span>Field mismatches</span>
+            <b>{unmatched}</b>
+          </div>
+          <div>
+            <span>Missing broker confirmations</span>
+            <b>{selected.filter((t) => !t.broker).length}</b>
+          </div>
+          <div>
+            <span>Missing internal bookings</span>
+            <b>{selected.filter((t) => !t.internal).length}</b>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,5 +1,5 @@
 import React from "react";
-import { Plus, RefreshCw, MoreHorizontal } from "lucide-react";
+
 import { SectionHeading, Status } from "../../components/common.jsx";
 
 // Display order requested for the TradeVeriqo workspace members page.
@@ -42,53 +42,35 @@ const teamMembers = [
   },
 ];
 
-export default function TeamPage({ notify }) {
+export default function TeamPage({ user }) {
   return (
     <>
       <SectionHeading
         eyebrow="WORKSPACE ADMINISTRATION"
         title="Team & access"
-        description="Manage workspace members, roles and permissions."
-        action={
-          <button
-            className="btn primary"
-            onClick={() => notify("Invite member flow is a demo placeholder.")}
-          >
-            <Plus size={15} /> Invite member
-          </button>
-        }
+        description="Only your account has access to this workspace."
       />
-
-      <div className="metrics-strip">
-        <div><span>Team members</span><b>05</b></div>
-        <div><span>Administrators</span><b>01</b></div>
-        <div><span>Pending invites</span><b>02</b></div>
-        <div><span>Workspace role</span><b>Admin</b></div>
-      </div>
-
-      <div className="panel table-panel">
+      <div className="panel">
+        <article className="event-row">
+          <div>
+            <b>{user.name}</b>
+            <p>{user.email}</p>
+          </div>
+          <Status value="Owner" />
+        </article>
         <div className="panel-heading">
           <div>
-            <h3>Workspace members</h3>
-            <p>People with access to Northstar Ventures</p>
+            <h3>Sample team directory</h3>
+            <p>These sample profiles have no workspace access.</p>
           </div>
-          <button
-            className="btn secondary small"
-            onClick={() => notify("Permissions refreshed.")}
-          >
-            <RefreshCw size={14} /> Refresh
-          </button>
         </div>
-
         <div className="table-scroll">
           <table className="data-table">
             <thead>
               <tr>
                 <th>MEMBER</th>
                 <th>ROLE / TEAM</th>
-                <th>ACCESS LEVEL</th>
-                <th>STATUS</th>
-                <th></th>
+                <th>SAMPLE ROLE</th>
               </tr>
             </thead>
             <tbody>
@@ -105,16 +87,6 @@ export default function TeamPage({ notify }) {
                   </td>
                   <td>{member.team}</td>
                   <td>{member.access}</td>
-                  <td><Status value="Active" /></td>
-                  <td>
-                    <button
-                      className="more-btn"
-                      aria-label={`Member settings for ${member.name}`}
-                      onClick={() => notify(`Member settings for ${member.name} (demo).`)}
-                    >
-                      <MoreHorizontal size={18} />
-                    </button>
-                  </td>
                 </tr>
               ))}
             </tbody>

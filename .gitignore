@@ -4,3 +4,9 @@ dist/
 .env
 .env.*
 !.env.example
+*.sqlite
+*.sqlite-*
+.venv/
+__pycache__/
+server/ai/model/
+.ruff_cache/

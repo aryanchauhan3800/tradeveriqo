@@ -1,0 +1,17 @@
+From: confirmations@broker.example
+To: operations@bank.example
+Subject: Synthetic fill confirmation / CN-810974
+Date: Wed, 04 Nov 2026 10:19:41 +0530
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Simulation only.
+
+We confirm the following client execution for Apex Securities.
+
+SELL 1,000 shares of Lake Vista Textiles (LVTS) at INR 827.75 per share.
+Executed 2026-11-04T10:14:41+05:30. Settlement on 2026-11-05.
+Execution reference EX-432428.
+
+Broker operations | Synthetic data

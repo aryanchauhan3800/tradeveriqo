@@ -1,12 +1,91 @@
 import React from "react";
-import { Activity, AlertCircle, ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight,
-  Bell, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, ChevronLeft,
-  ChevronRight, CircleHelp, Clock3, Download, FileCheck2, FileText, Filter,
-  LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, UploadCloud, Users, Wallet,
-  X, Zap, ChartNoAxesCombined, RefreshCw, Eye, FileSearch, CircleUserRound,
-  CalendarDays, CircleAlert, CheckCheck, Database, ScanText, Bot, Send,
-  ClipboardList, Building2, Mail, PanelLeftClose, ArrowUpDown } from "lucide-react";
-import { IconButton, Status, Priority, Detail } from "../common.jsx";
+import { X } from "lucide-react";
+import { Status, IconButton } from "../common.jsx";
+import { names, display } from "../../data/workspace.js";
 
-export function TradeDrawer({trade,onClose,onInvestigate}){return <div className="drawer-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><aside className="detail-drawer"><div className="drawer-header"><div><span className="eyebrow">TRADE DETAILS</span><h2>{trade.id}</h2></div><IconButton label="Close details" onClick={onClose}><X size={19}/></IconButton></div><Status value={trade.status}/><div className="drawer-section"><h4>Trade information</h4><div className="detail-grid"><Detail label="Instrument" value={trade.instrument}/><Detail label="Counterparty" value={trade.counterparty}/><Detail label="Quantity" value={trade.quantity}/><Detail label="Settlement date" value={trade.date}/></div></div><div className="drawer-section"><h4>Price comparison</h4><div className="compare-box"><div><span>Broker confirmation</span><b>{trade.brokerPrice}</b></div><ArrowRight size={17}/><div><span>Internal system</span><b>{trade.price}</b></div></div>{trade.brokerPrice!==trade.price&&<div className="difference-note"><AlertCircle size={16}/><span>Price discrepancy detected. Difference: ₹1.00 per share.</span></div>}</div><div className="drawer-section"><h4>Matching result</h4><p className="muted">The matching engine compares trade identifiers, instruments, quantities, prices and settlement dates.</p><div className="detail-row"><span>Trade ID</span><Status value="Matched"/></div><div className="detail-row"><span>Instrument</span><Status value="Matched"/></div><div className="detail-row"><span>Quantity</span><Status value="Matched"/></div><div className="detail-row"><span>Price</span><Status value={trade.brokerPrice===trade.price?"Matched":"Unmatched"}/></div></div><div className="drawer-actions"><button className="btn secondary" onClick={onClose}>Close</button><button className="btn primary" onClick={onInvestigate}><Sparkles size={15}/> View AI investigation</button></div></aside></div>}
+export function Drawer({ title, id, onClose, children }) {
+  return (
+    <div
+      className="drawer-backdrop"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <aside role="dialog" aria-label={title} className="detail-drawer">
+        <div className="drawer-header">
+          <div>
+            <span className="eyebrow">{title}</span>
+            <h2>{id}</h2>
+          </div>
+          <IconButton label="Close details" onClick={onClose}>
+            <X size={19} />
+          </IconButton>
+        </div>
+        {children}
+      </aside>
+    </div>
+  );
+}
+export function Comparison({ trade }) {
+  const { internal, broker, differences } = trade;
+  return (
+    <div className="drawer-section">
+      <h4>{trade.issue}</h4>
+      <p className="pair-note">{trade.method}</p>
+      <table className="comparison">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Internal</th>
+            <th>Broker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Record ID</td>
+            <td>{internal?.internal_id || "—"}</td>
+            <td>{broker?.confirmation_id || "—"}</td>
+          </tr>
+          {Object.entries({
+            execution_ref: "Reference",
+            instrument: "Instrument",
+            executed_at: "Execution (IST)",
+            ...names,
+          }).map(([field, label]) => (
+            <tr key={field} className={differences.includes(field) ? "diff" : ""}>
+              <td>{label}</td>
+              {[internal, broker].map((row, i) => (
+                <td key={i}>
+                  {field === "executed_at" && row
+                    ? row.executed_at.slice(0, 19).replace("T", " ")
+                    : display(row, field)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+export function TradeDrawer({ trade, onClose, onInvestigate }) {
+  return (
+    <Drawer title="TRADE COMPARISON" id={trade.id} onClose={onClose}>
+      <div className="drawer-badges">
+        <Status value={trade.status} />
+        {trade.review && <Status value={trade.review.status} />}
+      </div>
+      <Comparison trade={trade} />
+      <div className="drawer-actions">
+        <button className="btn secondary" onClick={onClose}>
+          Close
+        </button>
+        {trade.status !== "Matched" && (
+          <button className="btn primary" onClick={onInvestigate}>
+            Review exception
+          </button>
+        )}
+      </div>
+    </Drawer>
+  );
+}

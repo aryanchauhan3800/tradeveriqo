@@ -1,0 +1,17 @@
+From: confirmations@broker.example
+To: operations@bank.example
+Subject: Synthetic fill confirmation / CN-229086
+Date: Wed, 04 Nov 2026 09:27:09 +0530
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Simulation only.
+
+We confirm the following client execution for Apex Securities.
+
+BUY 1,000 shares of ABC Ltd. (ABC) at INR 250.00 per share.
+Executed 2026-11-04T09:22:09+05:30. Settlement on 2026-11-05.
+Execution reference TRD-1024.
+
+Broker operations | Synthetic data

@@ -1,0 +1,17 @@
+From: confirmations@broker.example
+To: operations@bank.example
+Subject: Synthetic fill confirmation / CN-155278
+Date: Thu, 05 Nov 2026 12:27:17 +0530
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Simulation only.
+
+We confirm the following client execution for Apex Securities.
+
+BUY 50 shares of Aqua Trail Ltd. (AQTL) at INR 70.25 per share.
+Executed 2026-11-05T12:22:17+05:30. Settlement on 2026-11-06.
+Execution reference unavailable.
+
+Broker operations | Synthetic data

@@ -1,12 +1,113 @@
-import React from "react";
-import { Activity, AlertCircle, ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight,
-  Bell, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, ChevronLeft,
-  ChevronRight, CircleHelp, Clock3, Download, FileCheck2, FileText, Filter,
-  LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, UploadCloud, Users, Wallet,
-  X, Zap, ChartNoAxesCombined, RefreshCw, Eye, FileSearch, CircleUserRound,
-  CalendarDays, CircleAlert, CheckCheck, Database, ScanText, Bot, Send,
-  ClipboardList, Building2, Mail, PanelLeftClose, ArrowUpDown } from "lucide-react";
-import { Status, Priority, SectionHeading, MetricCard, EmptyState, Field, Toggle } from "../../components/common.jsx";
+import React, { useState } from "react";
+import { Download, UploadCloud } from "lucide-react";
+import { SectionHeading } from "../../components/common.jsx";
+import { Paged } from "../../components/Records.jsx";
 
-export function DocumentsPage({files,fileRef,onUpload,source,setSource,notify}){const docs=[{id:"DOC-4021",name:"Apex_Confirmation_TRD1024.pdf",source:"Broker confirmation",status:"Processed",date:"09 Dec 2026 · 10:42 AM",size:"248 KB"},{id:"DOC-4020",name:"Northstar_Daily_Trades.csv",source:"Internal OMS",status:"Processed",date:"09 Dec 2026 · 10:18 AM",size:"86 KB"},{id:"DOC-4019",name:"Meridian_Confirmation_0809.pdf",source:"Broker confirmation",status:"Processed",date:"09 Dec 2026 · 09:56 AM",size:"192 KB"},...files];return <><SectionHeading eyebrow="DOCUMENT INTELLIGENCE" title="Documents" description="Upload and manage trade confirmations, broker messages and internal records." action={<button className="btn primary" onClick={()=>fileRef.current?.click()}><UploadCloud size={16}/> Upload documents</button>}/><input ref={fileRef} type="file" accept=".pdf,.csv,.xlsx,.xls,.txt,.eml" multiple hidden onChange={onUpload}/><div className="doc-metrics"><MetricCard label="Total documents" value={String(4021+files.length)} change="+8.2%" foot="this month" icon={FileText}/><MetricCard label="Processed successfully" value="98.7%" change="+1.2%" foot="this month" icon={CheckCircle2} tone="green"/><MetricCard label="Awaiting processing" value="12" change="In queue" foot="Usually under 1 min" icon={Clock3} tone="orange"/></div><div className="panel upload-panel"><div className="upload-title"><div><h3>Upload trade documents</h3><p>Bring your trade data into one secure workspace.</p></div><span className="secure-label"><ShieldCheck size={14}/> Secure upload</span></div><div className="upload-drop" onClick={()=>fileRef.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const dt=e.dataTransfer;if(dt.files?.length){const transfer={target:{files:dt.files,value:""}};onUpload(transfer)}}}><div className="upload-icon"><UploadCloud size={25}/></div><b>Drag and drop files here, or <span>browse</span></b><p>Supported formats: PDF, CSV, XLSX, TXT, EML · Max 20 MB per file</p></div><div className="upload-bottom"><label>Document source <select className="select" value={source} onChange={e=>setSource(e.target.value)}><option>Broker confirmation</option><option>Internal OMS</option><option>SWIFT message</option><option>Other</option></select></label><span><ShieldCheck size={14}/> Files are encrypted in transit</span></div></div><div className="panel table-panel"><div className="panel-heading"><div><h3>Recent documents</h3><p>Latest files uploaded to your workspace</p></div><button className="btn secondary small" onClick={()=>notify("Document list refreshed.")}><RefreshCw size={14}/> Refresh</button></div><div className="table-scroll"><table className="data-table"><thead><tr><th>DOCUMENT</th><th>SOURCE</th><th>UPLOADED</th><th>SIZE</th><th>STATUS</th><th></th></tr></thead><tbody>{docs.map(d=><tr key={d.id}><td><div className="file-cell"><div className="file-icon"><FileText size={17}/></div><div><b>{d.name}</b><small>{d.id}</small></div></div></td><td>{d.source}</td><td>{d.date}</td><td>{d.size}</td><td><Status value={d.status}/></td><td><button className="more-btn" onClick={()=>notify(`${d.name}: demo document details.`)}><MoreHorizontal size={18}/></button></td></tr>)}</tbody></table></div></div></>}
+export function DocumentsPage({ files, busy, update }) {
+  const [source, setSource] = useState("broker");
+  const [count, setCount] = useState(0);
+  async function submit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const ok = await update(
+      "documents",
+      new FormData(form),
+      source === "evidence" ? "Evidence saved." : "Feed processed and matching updated.",
+    );
+    if (ok) {
+      form.elements.files.value = "";
+      setCount(0);
+    }
+  }
+  return (
+    <>
+      <SectionHeading
+        eyebrow="DATA SOURCES"
+        title="Documents"
+        description="Download the starter CSVs for column names and formats. Imports add new records and skip identical rows."
+      />
+      <form className="panel upload-panel" onSubmit={submit}>
+        <h3>Import documents</h3>
+        <div className="upload-fields">
+          <select
+            name="source"
+            className="select"
+            aria-label="Document source"
+            value={source}
+            onChange={(e) => {
+              setSource(e.target.value);
+              setCount(0);
+            }}
+          >
+            <option value="broker">Broker confirmations</option>
+            <option value="internal">Internal trades</option>
+            <option value="evidence">Supporting evidence</option>
+          </select>
+          <input
+            required
+            key={source}
+            aria-label="Select files"
+            type="file"
+            name="files"
+            multiple
+            accept={source === "evidence" ? ".pdf,.xlsx,.xls,.eml,.txt,.csv" : ".csv"}
+            onChange={(e) => setCount(e.target.files.length)}
+          />
+          <button disabled={busy || !count} className="btn primary">
+            <UploadCloud size={17} />
+            {source === "evidence" ? "Save evidence" : "Upload and match"}
+          </button>
+        </div>
+        <p>
+          {source === "evidence"
+            ? "For AI review, name a TXT or plain-text EML file with the exact trade or confirmation ID, such as TRD-1024.txt. Other files are stored for manual review."
+            : "Use " +
+              (source === "internal" ? "internal_trades.csv" : "broker_confirmations.csv") +
+              " as a template. Conflicting IDs cancel the whole import."}{" "}
+          Up to five files, 20 MB each.
+        </p>
+      </form>
+      <div className="panel table-panel">
+        <div className="panel-heading">
+          <h3>Document library</h3>
+        </div>
+        <Paged rows={files}>
+          {(slice) => (
+            <div className="table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>FILE</th>
+                    <th>SOURCE</th>
+                    <th>SIZE</th>
+                    <th>ADDED</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {slice.map((f) => (
+                    <tr key={f.id}>
+                      <td>{f.name}</td>
+                      <td>{f.source}</td>
+                      <td>{(f.size / 1024).toFixed(1)} KB</td>
+                      <td>{f.created ? new Date(f.created).toLocaleString() : "Starter dataset"}</td>
+                      <td>
+                        <a
+                          className="text-link"
+                          href={"/api/documents/" + encodeURIComponent(f.id)}
+                          download={f.name}
+                        >
+                          <Download size={14} /> Download
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Paged>
+      </div>
+    </>
+  );
+}
